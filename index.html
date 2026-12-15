@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Tawfik — Café Operations Support</title>
+<meta name="description" content="Remote, part-time operations help for one café or restaurant: a weekly numbers call, a monthly improvement plan and written routines. 23 years in restaurants and cafés, 21 as a Pizza Hut branch manager.">
+<meta property="og:title" content="Ahmed Tawfik — Café Operations Support">
+<meta property="og:description" content="A manager on call for your café, without hiring one. $400 a month, about 15 hours.">
+<meta property="og:type" content="website">
+<style>
+/* Ahmed Tawfik — site styles
+   Phone first. One column, generous type, no dependencies. */
+
+:root {
+  --paper: #f7f3ec;
+  --ink: #1b2321;
+  --teal: #0d3b3d;
+  --gold: #a8823c;
+  --muted: #5f625c;
+  --line: #e2dacb;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+.hero,
+main,
+footer {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding-top: 56px;
+  padding-bottom: 8px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-top: 1px solid var(--gold);
+  padding-top: 16px;
+}
+
+h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(2.3rem, 10vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+  color: var(--teal);
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #2c332f;
+}
+
+/* ---------- sections ---------- */
+
+.block {
+  padding-top: 52px;
+}
+
+.label {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.45rem, 6vw, 1.85rem);
+  line-height: 1.2;
+  margin: 0 0 16px;
+  color: var(--teal);
+}
+
+p { margin: 0 0 16px; }
+
+.offer {
+  list-style: none;
+  margin: 24px 0 22px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.offer li {
+  padding: 16px 0 16px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid var(--teal);
+  margin-bottom: 10px;
+}
+
+.offer li strong { color: var(--teal); }
+
+.note {
+  font-size: 0.98rem;
+  color: var(--muted);
+  border-left: 2px solid var(--gold);
+  padding-left: 14px;
+}
+
+/* ---------- numbered steps ---------- */
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 24px 0 22px;
+  padding: 0;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 20px 44px;
+  margin: 0 0 4px;
+  border-left: 1px solid var(--line);
+  margin-left: 14px;
+}
+
+.steps li:last-child { border-left: 1px solid transparent; padding-bottom: 0; }
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: -15px;
+  top: -2px;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 29px;
+  text-align: center;
+}
+
+.steps li strong { display: block; color: var(--teal); margin-bottom: 2px; }
+
+/* ---------- work ---------- */
+
+figure {
+  margin: 0 0 40px;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(13, 59, 61, 0.14);
+  background: #fff;
+}
+
+figure.tall img {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+figcaption {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+figcaption strong { color: var(--ink); }
+
+/* ---------- contact ---------- */
+
+.contact { padding-top: 56px; }
+
+.route {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.buttons {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 15px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 2px;
+  border: 1.5px solid var(--teal);
+  word-break: break-word;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.btn-second {
+  background: transparent;
+  color: var(--teal);
+}
+
+.btn:active { opacity: 0.85; }
+
+/* ---------- footer ---------- */
+
+footer {
+  margin-top: 64px;
+  padding-bottom: 48px;
+}
+
+footer p {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+footer .crosslink {
+  border-top: 0;
+  padding-top: 8px;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+footer .crosslink a { color: var(--teal); }
+
+/* ---------- wider screens ---------- */
+
+@media (min-width: 760px) {
+  .hero, main, footer { max-width: 720px; padding: 0 32px; }
+  .hero { padding-top: 84px; }
+  .lead { font-size: 1.2rem; }
+  .buttons { flex-direction: row; }
+  .btn { flex: 1; }
+  figure.tall img { max-width: 400px; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Alexandria, Egypt · working online</p>
+  <h1>Your café's numbers, back under control</h1>
+  <p class="lead">I ran cafés and restaurants for 23 years. Now I work remotely with owners who can feel the month slipping: sales flat, food cost drifting, and the team doing the same job four different ways.</p>
+</header>
+
+<main>
+
+  <section class="block">
+    <p class="label">For café and restaurant owners</p>
+    <h2>A manager on call, without hiring one</h2>
+    <p>Remote, part-time operations help for one café or restaurant. <strong>$400 a month, about 15 hours.</strong></p>
+    <ul class="offer">
+      <li><strong>A weekly numbers call.</strong> Sales, food cost, waste, staff hours. What moved, why, and what to change next week.</li>
+      <li><strong>A monthly improvement plan.</strong> Three or four changes, in the order that pays back first.</li>
+      <li><strong>Written routines your team can follow.</strong> Opening, closing, shift handover, stock counts.</li>
+      <li><strong>WhatsApp through the week.</strong> For the small decisions that don't need a meeting.</li>
+    </ul>
+    <p class="note">Twenty-one of those years were as a Pizza Hut branch manager, running shifts, stock, staff and the cost line. The routines on this page come from doing that job, not from a textbook.</p>
+  </section>
+
+  <section class="block">
+    <p class="label">What a first month looks like</p>
+    <h2>Four weeks, in this order</h2>
+    <ol class="steps">
+      <li><strong>Week 1 — See what you have.</strong> Sales, food cost, waste and staff hours for the last three months, and a call to agree what better means in numbers.</li>
+      <li><strong>Week 2 — Find the leaks.</strong> Where the margin goes: portioning, waste, discounting, overtime, and the items that never sell.</li>
+      <li><strong>Week 3 — Write it down.</strong> Opening, closing, shift handover and stock counts, as one-page routines your team can actually follow.</li>
+      <li><strong>Week 4 — Start the rhythm.</strong> The first monthly plan: three or four changes, in the order that pays back first. The weekly call carries on from there.</li>
+    </ol>
+    <p class="note">All of it runs on WhatsApp and one call a week, in English or Arabic. Nothing to install, nothing to learn.</p>
+  </section>
+
+  <section class="block">
+    <p class="label">Who this fits</p>
+    <h2>One café, one or two branches</h2>
+    <p>You own the place or run it day to day. You already have sales figures you half trust. What you don't have is someone whose job is to read them every week and say what to change. That is the whole offer.</p>
+  </section>
+
+  <section class="block contact">
+    <p class="label">Get in touch</p>
+    <p class="route"><strong>Tell me your café, your city, and the number that worries you.</strong> We start from there.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="mailto:ahmed.ms.tawfik@gmail.com?subject=Caf%C3%A9%20operations%20enquiry">Email ahmed.ms.tawfik@gmail.com</a>
+      <a class="btn btn-second" href="https://wa.me/201220555994">WhatsApp +20 122 055 5994</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Ahmed Tawfik · Café and restaurant operations · Alexandria, Egypt · English and Arabic</p>
+  <p class="crosslink">Need menus, table cards or print? That is the design side: <a href="https://ahmedtawfik333.github.io/ahmed-tawfik-design/">ahmed-tawfik-design</a>.</p>
+</footer>
+
+</body>
+</html>
