@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedtawfik333.github.io/ahmed-tawfik-operations/sitemap.xml
