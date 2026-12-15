@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Café Operations Analyzer</title>
 <meta name="description" content="Upload your café sales file and get revenue, cost, margin, daily sales and item ranking instantly. Analysis runs in your browser.">
+<link rel="canonical" href="https://ahmedtawfik333.github.io/ahmed-tawfik-operations/analyze.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="Café Operations Analyzer"><meta property="og:description" content="Upload your café sales file and get revenue, cost, margin, channels, categories and an action plan instantly."><meta property="og:url" content="https://ahmedtawfik333.github.io/ahmed-tawfik-operations/analyze.html"><meta name="twitter:card" content="summary">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f7f3ec;color:#1d2321}
@@ -54,7 +55,7 @@ branch:['branch','outlet','pos','pos terminal','cashier','terminal','point of sa
 transactions:['transactions','transaction count','orders','order count','checks','receipts','invoices','عدد الفواتير','عدد الطلبات','الفواتير','الطلبات','الشيكات','συναλλαγές','παραγγελίες','αποδείξεις','transactions','commandes','tickets','transacciones','pedidos','tickets','transaktionen','bestellungen','bons','transazioni','ordini','scontrini','transações','pedidos','recibos','işlemler','siparişler','fişler'],
 orderid:['order_id','order id','receipt id','invoice id','check id','transaction id','رقم الفاتورة','رقم الطلب','رقم الشيك','αριθμός παραγγελίας','numéro de commande','número de pedido','bestellnummer','numero ordine','número do pedido','sipariş no']};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s??'').replace(/^\uFEFF/,'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+const norm=s=>String(s??'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/[آإأ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 function mapRow(r){const keys={};Object.keys(r).forEach(k=>keys[norm(k)]=r[k]);const o={};for(const[f,ns]of Object.entries(aliases)){for(const n of ns){if(keys[norm(n)]!==undefined){o[f]=keys[norm(n)];break}}}return o}
 const digits=s=>String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const num=v=>{if(typeof v==='number')return v;let t=digits(v).trim();const neg=/^\(.*\)$/.test(t);t=t.replace(/[^0-9.,\-]/g,'');if(t.includes(',')&&t.includes('.'))t=t.lastIndexOf(',')>t.lastIndexOf('.')?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');else if(/^-?\d{1,3}(,\d{3})+$/.test(t))t=t.replace(/,/g,'');else t=t.replace(',','.');const n=parseFloat(t);return isNaN(n)?0:(neg?-Math.abs(n):n)};
@@ -166,7 +167,7 @@ function analyze(rowsRaw){
  $('items').innerHTML=`<tr><th>${t('item')}</th><th>${t('qty')}</th><th>${t('rev')}</th><th>${t('margin')}</th></tr>`+itemList.map(i=>`<tr><td>${esc(i.item)}</td><td>${i.qty}</td><td>${fmt(i.rev)}</td><td>${i.rev?((i.rev-i.cost)/i.rev*100).toFixed(1):0}%</td></tr>`).join('');
  const txCount=orderIds.size||trans;const avgCheck=txCount?rev/txCount:(units?rev/units:0);
  const kpiEl=$('kpis');kpiEl.innerHTML+=`<div class="kpi"><span>${txCount?t('avgcheck'):t('avgunit')}</span><b>${fmt(avgCheck)}</b></div><div class="kpi"><span>${txCount?t('transactions'):t('units')}</span><b>${txCount||units}</b></div>`;
- const groupTable=(id,card,obj)=>{const list=Object.values(obj).sort((a,b)=>b.rev-a.rev);$(card).classList.toggle('hidden',!list.length);if(!list.length)return list;
+ const groupTable=(id,card,obj)=>{const list=Object.values(obj).sort((a,b)=>b.rev-a.rev);$(card).classList.toggle('hidden',!list.length);if(!list.length){$(id).innerHTML='';return list}
   $(id).innerHTML=`<tr><th>${t('name')}</th><th>${t('rev')}</th><th>${t('share')}</th><th>${t('qty')}</th><th>${t('avgcheck')}</th><th>${t('margin')}</th></tr>`+list.map(g=>{const gt=g.ids.size||g.trans;return `<tr><td>${esc(g.name)}</td><td>${fmt(g.rev)}</td><td>${rev?(g.rev/rev*100).toFixed(1):0}%</td><td>${g.qty}</td><td>${gt?fmt(g.rev/gt):fmt(g.qty?g.rev/g.qty:0)}</td><td>${g.rev?((g.rev-g.cost)/g.rev*100).toFixed(1):0}%</td></tr>`}).join('');return list};
  const chanList=groupTable('channels','chancard',chans);const outList=groupTable('outlets','outcard',outs);
  const catList=Object.values(catsGrp).sort((a,b)=>b.rev-a.rev);
@@ -181,7 +182,7 @@ function analyze(rowsRaw){
 
  const topCatG=catList[0];const topCatName=topCatG?t(CATKEY[topCatG.name]||'catOther'):'';
  const catMargin=g=>g.rev?(g.rev-g.cost)/g.rev*100:0;
- const lowCat=[...catList].filter(g=>g.rev>0).sort((a,b)=>catMargin(a)-catMargin(b))[0];
+ const lowCat=[...catList].filter(g=>g.rev>0&&g.name!=='other').sort((a,b)=>catMargin(a)-catMargin(b))[0];
  const weakCat=[...catList].filter(g=>g.name!=='other').sort((a,b)=>a.rev-b.rev)[0];
  const weak=[...itemList].sort((a,b)=>a.qty-b.qty)[0];
  const vals=dayList.map(x=>x[1]);const half=Math.max(1,Math.floor(vals.length/2));
