@@ -3,325 +3,376 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmed Tawfik — Café Operations Support</title>
-<meta name="description" content="Remote, part-time operations help for one café or restaurant: a written weekly review, a monthly improvement plan and written routines. 23 years in restaurants and cafés, 21 as a Pizza Hut branch manager.">
-<meta property="og:title" content="Ahmed Tawfik — Café Operations Support">
+<title>Ahmed Tawfik — Café and Restaurant Operations</title>
+<meta name="description" content="Remote, part-time operations help for one café or restaurant: a written weekly review, a monthly improvement plan and written routines. $400 a month, about 15 hours. 23 years in restaurants and cafés, 21 as a Pizza Hut branch manager.">
+<meta property="og:title" content="Ahmed Tawfik — Café and Restaurant Operations">
 <meta property="og:description" content="A manager's eye on your numbers every week, without hiring one. $400 a month, about 15 hours.">
 <meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700;6..96,800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Ahmed Tawfik — site styles
-   Phone first. One column, generous type, no dependencies. */
+  :root {
+    --bg: #f4ead6;
+    --bg-soft: #efe2c8;
+    --surface: #fdf8ec;
+    --surface-2: #fbf2dd;
+    --ink: #38220f;
+    --ink-soft: #6b543f;
+    --red: #8e2a32;
+    --red-deep: #6d1f26;
+    --red-bright: #a93440;
+    --line: #dcc9a4;
+    --tan: #c39a5f;
+    --field: #fffdf6;
+    --shadow: 0 18px 40px rgba(84, 48, 18, 0.16);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1d120b;
+      --bg-soft: #251810;
+      --surface: #2b1a10;
+      --surface-2: #33200f;
+      --ink: #f3e7d0;
+      --ink-soft: #cdb694;
+      --red: #d2606c;
+      --red-deep: #b0404e;
+      --red-bright: #e07a86;
+      --line: #4d3520;
+      --tan: #d3ab72;
+      --field: #241509;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
 
-:root {
-  --paper: #f7f3ec;
-  --ink: #1b2321;
-  --teal: #0d3b3d;
-  --gold: #a8823c;
-  --muted: #5f625c;
-  --line: #e2dacb;
-}
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--red); }
+  .wrap { max-width: 760px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 
-* { box-sizing: border-box; }
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap;
+  }
+  .nav-name {
+    font-family: "Bodoni Moda", serif; font-weight: 800; font-size: 1.15rem;
+    color: var(--ink); text-decoration: none; letter-spacing: 0.01em;
+  }
+  .nav-name span { color: var(--red); }
+  .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    padding: 9px 12px; min-height: 40px; display: inline-flex; align-items: center;
+    border-radius: 6px;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-links a.nav-cta { background: var(--red); color: #fdf6e3; margin-left: 6px; }
+  .nav-links a.nav-cta:hover { background: var(--red-deep); color: #fdf6e3; }
+  .nav-links a.nav-wa { background: #1fa855; color: #ffffff; margin-left: 6px; }
+  .nav-links a.nav-wa:hover { background: #178a44; color: #ffffff; }
 
-html { -webkit-text-size-adjust: 100%; }
+  /* ---------- hero ---------- */
+  .hero { padding-top: 40px; padding-bottom: 8px; }
+  .kicker {
+    margin: 0 0 12px; font-size: 0.76rem; font-weight: 700;
+    letter-spacing: 0.13em; text-transform: uppercase; color: var(--tan);
+  }
+  .hero h1 {
+    font-family: "Bodoni Moda", serif; font-weight: 800;
+    font-size: clamp(2.2rem, 9.5vw, 3.4rem); line-height: 1.06;
+    margin: 0 0 16px; letter-spacing: -0.01em;
+  }
+  .hero h1 em { font-style: italic; color: var(--red); }
+  .hero p.lede {
+    font-size: 1.08rem; color: var(--ink-soft); margin: 0 0 18px; max-width: 34em;
+  }
+  .hero p.lede strong { color: var(--ink); }
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  overflow-wrap: break-word;
-}
+  .price-strip {
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    padding: 16px 0 4px; border-top: 1px solid var(--line); margin-bottom: 4px;
+  }
+  .price-strip b {
+    font-family: "Bodoni Moda", serif; font-weight: 800; font-size: 2.4rem;
+    line-height: 1; color: var(--red);
+  }
+  .price-strip span { color: var(--ink-soft); font-weight: 600; font-size: 0.98rem; }
 
-.hero,
-main,
-footer {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0 22px;
-}
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 
-/* ---------- hero ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 24px; border-radius: 8px;
+    font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer;
+    border: 2px solid var(--red); transition: background 0.15s ease, color 0.15s ease;
+  }
+  .btn-solid { background: var(--red); color: #fdf6e3; }
+  .btn-solid:hover { background: var(--red-deep); border-color: var(--red-deep); }
+  .btn-ghost { background: transparent; color: var(--red); }
+  .btn-ghost:hover { background: var(--red); color: #fdf6e3; }
+  .btn-wa { background: #1fa855; border-color: #1fa855; color: #ffffff; }
+  .btn-wa:hover { background: #178a44; border-color: #178a44; color: #ffffff; }
+  .btn svg { flex: none; }
 
-.hero {
-  padding-top: 56px;
-  padding-bottom: 8px;
-}
+  .hero-facts {
+    display: flex; gap: 0; flex-wrap: wrap; margin-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+  .fact { padding: 14px 24px 0 0; margin-right: 24px; }
+  .fact b {
+    display: block; font-family: "Bodoni Moda", serif; font-size: 1.55rem;
+    color: var(--red); line-height: 1.1;
+  }
+  .fact span { font-size: 0.88rem; color: var(--ink-soft); }
 
-.eyebrow {
-  margin: 0 0 14px;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-  border-top: 1px solid var(--gold);
-  padding-top: 16px;
-}
+  /* ---------- sections ---------- */
+  section { padding-top: 46px; }
+  .sec-head { margin-bottom: 22px; }
+  .sec-head h2 {
+    font-family: "Bodoni Moda", serif; font-weight: 800;
+    font-size: clamp(1.65rem, 6vw, 2.3rem); line-height: 1.14; margin: 0 0 8px;
+  }
+  .sec-head p { color: var(--ink-soft); margin: 0; }
 
-h1 {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-size: clamp(2.3rem, 10vw, 3.4rem);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  margin: 0 0 20px;
-  color: var(--teal);
-}
+  /* ---------- retainer card ---------- */
+  .price-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px 24px; box-shadow: var(--shadow);
+  }
+  .price-card.featured {
+    background: var(--red); color: #fbeed9; border-color: var(--red);
+    box-shadow: 0 18px 40px rgba(109, 31, 38, 0.28);
+  }
+  .price-card h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+  .price-card.featured h3 { color: #f6ddba; }
+  .price-amount {
+    font-family: "Bodoni Moda", serif; font-weight: 800; font-size: 2.9rem; line-height: 1;
+    margin: 10px 0 2px;
+  }
+  .price-card.featured .price-amount { color: #fff7e6; }
+  .price-per { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 18px; }
+  .price-card.featured .price-per { color: #f0d3ac; }
+  .price-card ul { margin: 0 0 22px; padding-left: 20px; }
+  .price-card li { margin-bottom: 9px; }
+  .price-card.featured li { color: #fbeed9; }
+  .price-card li strong { color: var(--ink); }
+  .price-card.featured li strong { color: #fff7e6; }
+  .price-card .btn { width: 100%; }
+  .price-card.featured .btn { border-color: #fbeed9; color: #fbeed9; background: transparent; }
+  .price-card.featured .btn:hover { background: #fbeed9; color: var(--red-deep); }
 
-.lead {
-  margin: 0;
-  font-size: 1.1rem;
-  color: #2c332f;
-}
+  .note {
+    margin: 18px 0 0; padding-left: 14px; border-left: 3px solid var(--tan);
+    color: var(--ink-soft); font-size: 0.98rem;
+  }
 
-/* ---------- sections ---------- */
+  /* ---------- steps ---------- */
+  .steps { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .step { border-top: 3px solid var(--red); padding-top: 14px; }
+  .step b {
+    font-family: "Bodoni Moda", serif; font-size: 1.35rem; color: var(--red);
+    display: block; margin-bottom: 2px;
+  }
+  .step h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .step p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
 
-.block {
-  padding-top: 52px;
-}
+  /* ---------- who it fits ---------- */
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 26px 24px;
+  }
+  .panel p { margin: 0; color: var(--ink-soft); }
+  .panel p strong { color: var(--ink); }
 
-.label {
-  margin: 0 0 10px;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
+  /* ---------- contact ---------- */
+  .contact-card {
+    background: var(--surface-2); border: 1.5px dashed var(--red); border-radius: 14px;
+    padding: 26px 24px;
+  }
+  .contact-card h2 {
+    font-family: "Bodoni Moda", serif; font-weight: 800; margin: 0 0 8px;
+    font-size: clamp(1.5rem, 5.5vw, 2rem); line-height: 1.15;
+  }
+  .contact-card p { margin: 0 0 20px; color: var(--ink-soft); }
+  .contact-actions { display: flex; flex-direction: column; gap: 10px; }
 
-h2 {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-weight: 600;
-  font-size: clamp(1.45rem, 6vw, 1.85rem);
-  line-height: 1.2;
-  margin: 0 0 16px;
-  color: var(--teal);
-}
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 56px; border-top: 1px solid var(--line);
+    background: var(--bg-soft); padding: 34px 0 40px;
+  }
+  .foot-name {
+    font-family: "Bodoni Moda", serif; font-weight: 800; font-size: 1.3rem;
+    margin: 0 0 6px;
+  }
+  .foot-name span { color: var(--red); }
+  .foot-line { margin: 0 0 14px; color: var(--ink-soft); max-width: 26em; }
+  .foot-links { list-style: none; margin: 0 0 18px; padding: 0; }
+  .foot-links li { margin-bottom: 2px; }
+  .foot-links a {
+    display: inline-flex; align-items: center; min-height: 38px; padding: 3px 2px;
+    font-weight: 600; text-decoration: none;
+  }
+  .foot-links a:hover { text-decoration: underline; }
+  .foot-cross {
+    margin: 0 0 18px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--ink-soft); font-size: 0.95rem;
+  }
+  .foot-base { margin: 0; color: var(--ink-soft); font-size: 0.88rem; }
 
-p { margin: 0 0 16px; }
-
-.offer {
-  list-style: none;
-  margin: 24px 0 22px;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.offer li {
-  padding: 16px 0 16px 16px;
-  border-bottom: 1px solid var(--line);
-  border-left: 2px solid var(--teal);
-  margin-bottom: 10px;
-}
-
-.offer li strong { color: var(--teal); }
-
-.note {
-  font-size: 0.98rem;
-  color: var(--muted);
-  border-left: 2px solid var(--gold);
-  padding-left: 14px;
-}
-
-/* ---------- numbered steps ---------- */
-
-.steps {
-  list-style: none;
-  counter-reset: step;
-  margin: 24px 0 22px;
-  padding: 0;
-}
-
-.steps li {
-  counter-increment: step;
-  position: relative;
-  padding: 0 0 20px 44px;
-  margin: 0 0 4px;
-  border-left: 1px solid var(--line);
-  margin-left: 14px;
-}
-
-.steps li:last-child { border-left: 1px solid transparent; padding-bottom: 0; }
-
-.steps li::before {
-  content: counter(step);
-  position: absolute;
-  left: -15px;
-  top: -2px;
-  width: 29px;
-  height: 29px;
-  border-radius: 50%;
-  background: var(--teal);
-  color: var(--paper);
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 29px;
-  text-align: center;
-}
-
-.steps li strong { display: block; color: var(--teal); margin-bottom: 2px; }
-
-/* ---------- work ---------- */
-
-figure {
-  margin: 0 0 40px;
-}
-
-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid rgba(13, 59, 61, 0.14);
-  background: #fff;
-}
-
-figure.tall img {
-  max-width: 300px;
-  margin: 0 auto;
-}
-
-figcaption {
-  margin-top: 12px;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-figcaption strong { color: var(--ink); }
-
-/* ---------- contact ---------- */
-
-.contact { padding-top: 56px; }
-
-.route {
-  margin: 0 0 10px;
-  font-size: 1rem;
-}
-
-.buttons {
-  margin-top: 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.btn {
-  display: block;
-  text-align: center;
-  text-decoration: none;
-  padding: 15px 18px;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 2px;
-  border: 1.5px solid var(--teal);
-  word-break: break-word;
-}
-
-.btn-primary {
-  background: var(--teal);
-  color: var(--paper);
-}
-
-.btn-second {
-  background: transparent;
-  color: var(--teal);
-}
-
-.btn:active { opacity: 0.85; }
-
-/* ---------- footer ---------- */
-
-footer {
-  margin-top: 64px;
-  padding-bottom: 48px;
-}
-
-footer p {
-  margin: 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-footer .crosslink {
-  border-top: 0;
-  padding-top: 8px;
-  font-size: 0.95rem;
-  color: var(--ink);
-}
-
-footer .crosslink a { color: var(--teal); }
-
-/* ---------- wider screens ---------- */
-
-@media (min-width: 760px) {
-  .hero, main, footer { max-width: 720px; padding: 0 32px; }
-  .hero { padding-top: 84px; }
-  .lead { font-size: 1.2rem; }
-  .buttons { flex-direction: row; }
-  .btn { flex: 1; }
-  figure.tall img { max-width: 400px; }
-}
-
+  /* ---------- wider screens ---------- */
+  @media (min-width: 700px) {
+    .hero { padding-top: 64px; }
+    .hero p.lede { font-size: 1.16rem; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 26px 28px; }
+    .contact-actions { flex-direction: row; }
+    .contact-actions .btn { flex: 1; }
+    .price-card { padding: 32px 30px; }
+  }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <p class="eyebrow">Alexandria, Egypt · working online</p>
-  <h1>Café and restaurant numbers, back under control</h1>
-  <p class="lead">I ran cafés and restaurants for 23 years. Now I work remotely with owners who can feel the month slipping: sales flat, food cost drifting, and the team doing the same job four different ways.</p>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="#top">Ahmed <span>Tawfik</span></a>
+    <nav class="nav-links" aria-label="Contact">
+      <a class="nav-wa" href="https://wa.me/201220555994" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="nav-cta" href="mailto:ahmed.ms.tawfik@gmail.com?subject=Caf%C3%A9%20operations%20enquiry">Email</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main id="top">
 
-  <section class="block">
-    <p class="label">For café and restaurant owners</p>
-    <h2>A manager's eye on your numbers, every week</h2>
-    <p>Remote, part-time operations help for one café or restaurant. <strong>$400 a month, about 15 hours,</strong> all of it in writing and voice notes.</p>
-    <ul class="offer">
-      <li><strong>A written weekly review.</strong> I read the week's sales, food cost, waste and staff hours, then send a short note on what moved, why, and what to change next week, with a voice note on top.</li>
-      <li><strong>A monthly improvement plan.</strong> Three or four changes, in the order that pays back first.</li>
-      <li><strong>Written routines your team can follow.</strong> Opening, closing, shift handover, stock counts.</li>
-      <li><strong>WhatsApp through the week.</strong> For the small decisions that come up between reviews.</li>
-    </ul>
-    <p class="note">Twenty-one of those years were as a Pizza Hut branch manager, running shifts, stock, staff and the cost line. The routines on this page come from doing that job, not from a textbook.</p>
+  <div class="wrap hero">
+    <p class="kicker">Remote operations support · Alexandria, Egypt</p>
+    <h1>Café and restaurant numbers, <em>back under control.</em></h1>
+    <p class="lede">
+      I'm <strong>Ahmed Tawfik</strong>. I ran cafés and restaurants for 23 years, 21 of them as a
+      Pizza Hut branch manager. Now I read one café or restaurant's numbers every week and write
+      back with what to change.
+    </p>
+    <div class="price-strip">
+      <b>$400</b>
+      <span>a month · about 15 hours · all in writing and voice notes</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="mailto:ahmed.ms.tawfik@gmail.com?subject=Caf%C3%A9%20operations%20enquiry">Email ahmed.ms.tawfik@gmail.com</a>
+      <a class="btn btn-wa" href="https://wa.me/201220555994" target="_blank" rel="noopener">WhatsApp +20 122 055 5994</a>
+    </div>
+    <div class="hero-facts">
+      <div class="fact"><b>23</b><span>Years in cafés and restaurants</span></div>
+      <div class="fact"><b>21</b><span>As a Pizza Hut branch manager</span></div>
+      <div class="fact"><b>1</b><span>Café or restaurant at a time</span></div>
+    </div>
+  </div>
+
+  <section class="wrap" id="offer">
+    <div class="sec-head">
+      <h2>What the $400 a month covers</h2>
+      <p>Part-time operations help for one café or restaurant, remote, in English or Arabic.</p>
+    </div>
+    <div class="price-card featured">
+      <h3>Operations retainer</h3>
+      <p class="price-amount">$400</p>
+      <p class="price-per">a month, about 15 hours</p>
+      <ul>
+        <li><strong>A written weekly review.</strong> I read the week's sales, food cost, waste and staff hours, then send a short note on what moved, why, and what to change next week, with a voice note on top.</li>
+        <li><strong>A monthly improvement plan.</strong> Three or four changes, in the order that pays back first.</li>
+        <li><strong>Written routines your team can follow.</strong> Opening, closing, shift handover, stock counts.</li>
+        <li><strong>WhatsApp through the week.</strong> For the small decisions that come up between reviews.</li>
+      </ul>
+      <a class="btn" href="mailto:ahmed.ms.tawfik@gmail.com?subject=Caf%C3%A9%20operations%20retainer">Start with an email</a>
+    </div>
+    <p class="note">Twenty-one of those years were as a Pizza Hut branch manager, running shifts, stock, staff and the cost line. The routines here come from doing that job, not from a textbook.</p>
   </section>
 
-  <section class="block">
-    <p class="label">What a first month looks like</p>
-    <h2>Four weeks, in this order</h2>
-    <ol class="steps">
-      <li><strong>Week 1 — See what you have.</strong> Sales, food cost, waste and staff hours for the last three months, and a short written back-and-forth to agree what better means in numbers.</li>
-      <li><strong>Week 2 — Find the leaks.</strong> Where the margin goes: portioning, waste, discounting, overtime, and the items that never sell.</li>
-      <li><strong>Week 3 — Write it down.</strong> Opening, closing, shift handover and stock counts, as one-page routines your team can actually follow.</li>
-      <li><strong>Week 4 — Start the rhythm.</strong> The first monthly plan: three or four changes, in the order that pays back first. From then on the review lands in writing every week.</li>
-    </ol>
-    <p class="note">The weekly review arrives as a written note plus a voice note, and everything else runs on WhatsApp, in English or Arabic. No meetings to schedule, nothing to install.</p>
+  <section class="wrap" id="month">
+    <div class="sec-head">
+      <h2>What a first month looks like</h2>
+      <p>Four weeks, in this order.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <b>1</b>
+        <h3>See what you have</h3>
+        <p>Sales, food cost, waste and staff hours for the last three months, and a short written back-and-forth to agree what better means in numbers.</p>
+      </div>
+      <div class="step">
+        <b>2</b>
+        <h3>Find the leaks</h3>
+        <p>Where the margin goes: portioning, waste, discounting, overtime, and the items that never sell.</p>
+      </div>
+      <div class="step">
+        <b>3</b>
+        <h3>Write it down</h3>
+        <p>Opening, closing, shift handover and stock counts, as one-page routines your team can actually follow.</p>
+      </div>
+      <div class="step">
+        <b>4</b>
+        <h3>Start the rhythm</h3>
+        <p>The first monthly plan: three or four changes, in the order that pays back first. From then on the review lands in writing every week.</p>
+      </div>
+    </div>
+    <p class="note">The weekly review arrives as a written note plus a voice note, and everything else runs on WhatsApp. No meetings to schedule, nothing to install.</p>
   </section>
 
-  <section class="block">
-    <p class="label">Who this fits</p>
-    <h2>One café or restaurant, one or two branches</h2>
-    <p>You own the place or run it day to day. You already have sales figures you half trust. What you don't have is someone whose job is to read them every week and say what to change. That is the whole offer.</p>
+  <section class="wrap" id="fits">
+    <div class="sec-head">
+      <h2>One café or restaurant, one or two branches</h2>
+    </div>
+    <div class="panel">
+      <p>You own the place or run it day to day. You already have sales figures you half trust.
+      What you don't have is someone whose job is to read them every week and say what to change.
+      <strong>That is the whole offer.</strong></p>
+    </div>
   </section>
 
-  <section class="block contact">
-    <p class="label">Get in touch</p>
-    <p class="route"><strong>Tell me about your café or restaurant, your city, and the number that worries you.</strong> We start from there.</p>
-    <div class="buttons">
-      <a class="btn btn-primary" href="mailto:ahmed.ms.tawfik@gmail.com?subject=Caf%C3%A9%20operations%20enquiry">Email ahmed.ms.tawfik@gmail.com</a>
-      <a class="btn btn-second" href="https://wa.me/201220555994">WhatsApp +20 122 055 5994</a>
+  <section class="wrap" id="contact">
+    <div class="contact-card">
+      <h2>Tell me about your café or restaurant</h2>
+      <p>Your city, and the number that worries you. I answer by email or WhatsApp, and we start from there.</p>
+      <div class="contact-actions">
+        <a class="btn btn-solid" href="mailto:ahmed.ms.tawfik@gmail.com?subject=Caf%C3%A9%20operations%20enquiry">Email ahmed.ms.tawfik@gmail.com</a>
+        <a class="btn btn-wa" href="https://wa.me/201220555994" target="_blank" rel="noopener">WhatsApp +20 122 055 5994</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <p>Ahmed Tawfik · Café and restaurant operations · Alexandria, Egypt · English and Arabic</p>
-  <p class="crosslink">Need menus, table cards or print? That is the design side: <a href="https://ahmedtawfik333.github.io/ahmed-tawfik-design/">ahmed-tawfik-design</a>.</p>
+  <div class="wrap">
+    <p class="foot-name">Ahmed <span>Tawfik</span></p>
+    <p class="foot-line">Café and restaurant operations, remote from Alexandria, in English and Arabic.</p>
+    <ul class="foot-links">
+      <li><a href="mailto:ahmed.ms.tawfik@gmail.com">Email — ahmed.ms.tawfik@gmail.com</a></li>
+      <li><a href="https://wa.me/201220555994" target="_blank" rel="noopener">WhatsApp — +20 122 055 5994</a></li>
+    </ul>
+    <p class="foot-cross">Need menus, table cards or print? That is the design side, over at <a href="https://ahmedtawfik333.github.io/Ahmed-tawfik-portfolio/">Ahmed's design portfolio</a>.</p>
+    <p class="foot-base">© 2026 Ahmed Tawfik. All rights reserved.</p>
+  </div>
 </footer>
 
 </body>
