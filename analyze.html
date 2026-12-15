@@ -27,6 +27,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 <div class="card"><h2>2. Your numbers</h2><div class="grid" id="kpis"></div></div>
 <div class="card"><h2>Daily sales</h2><div id="daily"></div></div>
 <div class="card"><h2>Item ranking</h2><div style="overflow:auto"><table id="items"></table></div></div>
+<div class="card hidden" id="warncard"><h2>⚠ Check these rows</h2><ul id="warns"></ul></div>
 <div class="card"><h2>Recommendations</h2><ul id="recs"></ul></div>
 <div class="card no-print"><h2>3. Send for Ahmed review</h2>
 <p class="muted">Ahmed reviews the numbers first, then sends you the final report. Nothing is sent automatically.</p>
@@ -39,16 +40,25 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 <script>
 const $=id=>document.getElementById(id);
 const aliases={date:['date','day','التاريخ','اليوم'],item:['item','product','name','الصنف','المنتج','الاسم'],category:['category','type','التصنيف','الفئة','النوع'],qty:['qty','quantity','units','الكمية','العدد'],price:['price','selling price','sale price','السعر','سعر البيع'],cost:['cost','unit cost','التكلفة','تكلفة الوحدة']};
-const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ');
+const norm=s=>String(s??'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/\s+/g,' ');
 function mapRow(r){const keys={};Object.keys(r).forEach(k=>keys[norm(k)]=r[k]);const o={};for(const[f,ns]of Object.entries(aliases)){for(const n of ns){if(keys[n]!==undefined){o[f]=keys[n];break}}}return o}
-const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const digits=s=>String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const num=v=>{if(typeof v==='number')return v;let t=digits(v).trim();const neg=/^\(.*\)$/.test(t);t=t.replace(/[^0-9.,\-]/g,'');if(t.includes(',')&&t.includes('.'))t=t.replace(/,/g,'');else if(/^-?\d{1,3}(,\d{3})+$/.test(t))t=t.replace(/,/g,'');else t=t.replace(',','.');const n=parseFloat(t);return isNaN(n)?0:(neg?-Math.abs(n):n)};
+const hasNum=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
+function normDate(v){if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);let t=digits(v).trim();if(!t)return '—';
+ let m=t.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+ m=t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ const d=new Date(t);return isNaN(d)?t.slice(0,10):d.toISOString().slice(0,10)}
 const fmt=n=>'EGP '+Math.round(n).toLocaleString('en-US');
 let summary='';
 function analyze(rowsRaw){
- const rows=rowsRaw.map(mapRow).filter(r=>r.item&&num(r.qty)>0);
+ const warns=[];let missingCost=0,returns=0;
+ const rows=rowsRaw.map(mapRow).filter(r=>{const it=String(r.item||'').trim();if(!it||/^(total|grand total|إجمالي|المجموع)$/i.test(it))return false;if(!hasNum(r.qty)||num(r.qty)===0){warns.push(it+': quantity missing/zero — row skipped');return false}return true});
  if(!rows.length)throw new Error('No valid rows found. Check columns: date, item, qty, price, cost.');
  let rev=0,cost=0;const daily={},items={};
- rows.forEach(r=>{const q=num(r.qty),p=num(r.price),c=num(r.cost),d=String(r.date||'—').slice(0,10);
+ rows.forEach(r=>{const q=num(r.qty),p=num(r.price),d=normDate(r.date);let c=num(r.cost);
+  if(q<0)returns++; if(!hasNum(r.cost)){missingCost++;warns.push(r.item+': cost missing — margin overstated for this item')}
+  if(!hasNum(r.price))warns.push(r.item+': price missing');
   rev+=q*p;cost+=q*c;daily[d]=(daily[d]||0)+q*p;
   const it=items[r.item]||={item:r.item,cat:r.category||'',qty:0,rev:0,cost:0};it.qty+=q;it.rev+=q*p;it.cost+=q*c;items[r.item]=it});
  const gross=rev-cost,margin=rev?gross/rev*100:0;
@@ -64,6 +74,8 @@ function analyze(rowsRaw){
   `Review ${lowMargin.item}: lowest margin at ${((lowMargin.rev-lowMargin.cost)/lowMargin.rev*100).toFixed(1)}% — check portion cost or price.`,
   `Staff for ${bestDay[0]}: your strongest day at ${fmt(bestDay[1])}.`,
   margin<60?'Overall margin is under 60% — review food cost and waste this week.':'Overall margin is healthy — focus on volume and repeat guests.'];
+ if(returns)warns.push(returns+' return row(s) included as negative sales');
+ $('warns').innerHTML=warns.map(w=>`<li>${w}</li>`).join('');$('warncard').classList.toggle('hidden',!warns.length);
  $('recs').innerHTML=recs.map(r=>`<li>${r}</li>`).join('');
  summary=`Hello Ahmed, please review my café numbers.\nRevenue: ${fmt(rev)}\nProduct cost: ${fmt(cost)}\nGross profit: ${fmt(gross)}\nMargin: ${margin.toFixed(1)}%\nTop item: ${top.item} (${fmt(top.rev)})\nBest day: ${bestDay[0]} (${fmt(bestDay[1])})`;
  $('wa').href='https://wa.me/201220555994?text='+encodeURIComponent(summary);
@@ -71,11 +83,17 @@ function analyze(rowsRaw){
  $('results').classList.remove('hidden');$('err').textContent='';
  return{rev,cost,gross,margin};
 }
-function parseCSV(text){const lines=text.trim().split(/\r?\n/);const split=l=>l.split(',').map(s=>s.trim().replace(/^"|"$/g,''));
- const head=split(lines[0]);return lines.slice(1).filter(Boolean).map(l=>{const v=split(l);const o={};head.forEach((h,i)=>o[h]=v[i]);return o})}
+function parseCSV(text){text=text.replace(/^\uFEFF/,'');const first=text.split(/\r?\n/)[0];const delim=[';', '\t', ','].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+ const rows=[];let row=[],cur='',q=false;for(let i=0;i<text.length;i++){const ch=text[i];
+  if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;else if(ch===delim){row.push(cur.trim());cur=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur.trim());cur='';if(row.some(c=>c!==''))rows.push(row);row=[]}
+  else cur+=ch}
+ row.push(cur.trim());if(row.some(c=>c!==''))rows.push(row);
+ const head=rows[0];return rows.slice(1).map(v=>{const o={};head.forEach((h,i)=>o[h]=v[i]);return o})}
 async function handle(file){$('fname').textContent=file.name;try{
  if(/\.csv$/i.test(file.name))analyze(parseCSV(await file.text()));
- else{const wb=XLSX.read(await file.arrayBuffer());const ws=wb.Sheets[wb.SheetNames[0]];analyze(XLSX.utils.sheet_to_json(ws))}
+ else{const wb=XLSX.read(await file.arrayBuffer(),{cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];analyze(XLSX.utils.sheet_to_json(ws))}
  $('results').scrollIntoView({behavior:'smooth'})}catch(e){$('err').textContent=e.message}}
 $('file').onchange=e=>e.target.files[0]&&handle(e.target.files[0]);
 ['dragover','dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.toggle('drag',ev==='dragover');if(ev==='drop'&&e.dataTransfer.files[0])handle(e.dataTransfer.files[0])}));
