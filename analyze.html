@@ -92,7 +92,7 @@ function analyze(rowsRaw){
  if(returns)warns.push(returns+' '+t('returns'));
  $('warns').innerHTML=warns.map(w=>`<li>${esc(w)}</li>`).join('');$('warncard').classList.toggle('hidden',!warns.length);
  $('recs').innerHTML=recs.map(r=>`<li>${esc(r)}</li>`).join('');
- summary=`Hello Ahmed, please review my café numbers.\nRevenue: ${fmt(rev)}\nProduct cost: ${fmt(cost)}\nGross profit: ${fmt(gross)}\nMargin: ${margin.toFixed(1)}%\nTop item: ${top.item} (${fmt(top.rev)})\nBest day: ${bestDay[0]} (${fmt(bestDay[1])})`;
+ summary=`Hello Ahmed, please review my café numbers.\nCafé: (write your café name and city)\nPeriod: ${dayList[0][0]} to ${dayList[dayList.length-1][0]} (${dayList.length} day(s))\nRevenue: ${fmt(rev)}\nProduct cost: ${fmt(cost)}\nGross profit: ${fmt(gross)}\nMargin: ${margin.toFixed(1)}%\nTop items:\n${itemList.slice(0,5).map(i=>'- '+i.item+': '+i.qty+' x, '+fmt(i.rev)+', margin '+(i.rev?((i.rev-i.cost)/i.rev*100).toFixed(1):0)+'%').join('\n')}\nDaily sales:\n${dayList.map(([d,v])=>'- '+d+': '+fmt(v)).join('\n')}\nCheck / warnings:\n${warns.length?warns.map(w=>'- '+w).join('\n'):'- none'}\nRecommendations to review:\n${recs.map(r=>'- '+r).join('\n')}`;
  $('wa').href='https://wa.me/201220555994?text='+encodeURIComponent(summary);
  $('mail').href='mailto:ahmed.ms.tawfik@gmail.com?subject='+encodeURIComponent('Café numbers for review')+'&body='+encodeURIComponent(summary);
  $('results').classList.remove('hidden');$('err').textContent='';
