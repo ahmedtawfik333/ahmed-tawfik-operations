@@ -28,6 +28,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 <div class="card"><h2 data-i18n="numbers">2. Your numbers</h2><div class="grid" id="kpis"></div></div>
 <div class="card"><h2 data-i18n="daily">Daily sales</h2><div id="daily"></div></div>
 <div class="card"><h2 data-i18n="ranking">Item ranking</h2><div style="overflow:auto"><table id="items"></table></div></div>
+<div class="card hidden" id="catcard"><h2 data-i18n="categories">Category breakdown</h2><div style="overflow:auto"><table id="categories"></table></div></div>
 <div class="card hidden" id="chancard"><h2 data-i18n="channels">Sales channels / order sources (dine-in · takeaway · home delivery · drive-through · online)</h2><div style="overflow:auto"><table id="channels"></table></div></div>
 <div class="card hidden" id="outcard"><h2 data-i18n="outlets">Branches / POS terminals (cashier spots)</h2><div style="overflow:auto"><table id="outlets"></table></div></div>
 <div class="card hidden" id="warncard"><h2 data-i18n="check">⚠ Check these rows</h2><ul id="warns"></ul></div>
@@ -86,16 +87,64 @@ it:{avgcheck:"Scontrino medio",avgunit:"Ricavo medio/unità",transactions:"Trans
 pt:{avgcheck:"Ticket médio",avgunit:"Receita média/unidade",transactions:"Transações",units:"Unidades vendidas",channels:"Canais de venda / fontes de pedidos",outlets:"Lojas / terminais POS (caixas)",share:"Quota",name:"Nome",sChan:"{c} lidera com {v}% da receita.",gChan:"Margem baixa canal {c} ({v}%).",oChan:"Cresça o canal mais forte."},
 tr:{avgcheck:"Ortalama fiş",avgunit:"Birim başına gelir",transactions:"İşlemler",units:"Satılan birim",channels:"Satış kanalları / sipariş kaynakları",outlets:"Şubeler / POS terminalleri (kasalar)",share:"Pay",name:"Ad",sChan:"{c} gelirin %{v} ile önde.",gChan:"{c} kanal marjı düşük (%{v}).",oChan:"En güçlü kanalı büyütün."}};
 for(const l in EXTRA)Object.assign(I18N[l],EXTRA[l]);
+const EXTRA2={
+en:{categories:"Category breakdown",catHot:"Hot Drinks",catIcedCoffee:"Iced Coffee",catIced:"Iced Drinks",catDessert:"Desserts",catBakery:"Bakery",catSide:"Side Items",catOther:"Other",sCatMargin:"{c} margin is strong at {v}%.",gCatLow:"{c} category margin is low ({v}%) — review recipes, waste and pricing.",gCatShare:"{c} is only {v}% of revenue — underdeveloped or poorly displayed.",oCatMissing:"No {c} sales in this file — a possible attach-rate opportunity if it fits your menu.",a7cat:"Push {c} daily this week: display it, staff suggestion and one bundle.",a30cat:"Rebuild the {c} range: keep heroes, fix low-margin lines, add one seasonal item."},
+ar:{categories:"تحليل الفئات",catHot:"مشروبات ساخنة",catIcedCoffee:"آيس كوفي",catIced:"مشروبات مثلجة",catDessert:"حلويات",catBakery:"مخبوزات",catSide:"سايد آيتمز",catOther:"أخرى",sCatMargin:"هامش {c} قوي عند {v}%.",gCatLow:"هامش فئة {c} منخفض ({v}%) — راجع الوصفات والهدر والتسعير.",gCatShare:"{c} بس {v}% من الإيراد — فئة ضعيفة التطوير أو العرض.",oCatMissing:"مفيش مبيعات {c} في الملف ده — فرصة لرفع متوسط الفاتورة لو تناسب المنيو.",a7cat:"روّج {c} يوميًا الأسبوع ده: عرض واضح واقتراح من الفريق وكومبو واحد.",a30cat:"أعد بناء تشكيلة {c}: حافظ على الأبطال وصلح منخفض الهامش وضيف صنف موسمي."},
+el:{categories:"Ανάλυση κατηγοριών",catHot:"Ζεστά ροφήματα",catIcedCoffee:"Κρύος καφές",catIced:"Κρύα ροφήματα",catDessert:"Γλυκά",catBakery:"Αρτοσκευάσματα",catSide:"Συνοδευτικά",catOther:"Άλλα",sCatMargin:"Ισχυρό περιθώριο {c} στο {v}%.",gCatLow:"Χαμηλό περιθώριο κατηγορίας {c} ({v}%) — ελέγξτε συνταγές, σπατάλη, τιμές.",gCatShare:"Η κατηγορία {c} είναι μόνο {v}% εσόδων — αδύναμη ανάπτυξη/προβολή.",oCatMissing:"Καμία πώληση {c} στο αρχείο — πιθανή ευκαιρία πρόσθετης πώλησης.",a7cat:"Προωθήστε {c} καθημερινά: προβολή, πρόταση προσωπικού, ένα πακέτο.",a30cat:"Αναδομήστε τη γκάμα {c}: κρατήστε ήρωες, διορθώστε χαμηλά περιθώρια, ένα εποχιακό."},
+fr:{categories:"Analyse par catégorie",catHot:"Boissons chaudes",catIcedCoffee:"Café glacé",catIced:"Boissons glacées",catDessert:"Desserts",catBakery:"Boulangerie",catSide:"Accompagnements",catOther:"Autres",sCatMargin:"Marge {c} forte à {v}%.",gCatLow:"Marge catégorie {c} faible ({v}%) — recettes, gaspillage, prix.",gCatShare:"{c} seulement {v}% du CA — sous-développée ou mal exposée.",oCatMissing:"Aucune vente {c} — opportunité de vente additionnelle possible.",a7cat:"Poussez {c} chaque jour : exposition, suggestion équipe, une formule.",a30cat:"Reconstruisez la gamme {c} : héros, marges faibles, un saisonnier."},
+es:{categories:"Análisis por categoría",catHot:"Bebidas calientes",catIcedCoffee:"Café frío",catIced:"Bebidas frías",catDessert:"Postres",catBakery:"Panadería",catSide:"Acompañamientos",catOther:"Otros",sCatMargin:"Margen fuerte de {c} al {v}%.",gCatLow:"Margen bajo en {c} ({v}%) — recetas, desperdicio, precios.",gCatShare:"{c} solo {v}% de ingresos — poco desarrollada o mal expuesta.",oCatMissing:"Sin ventas de {c} — posible oportunidad de venta adicional.",a7cat:"Impulsa {c} a diario: exposición, sugerencia del equipo, un combo.",a30cat:"Reconstruye la gama {c}: héroes, márgenes bajos, un producto de temporada."},
+de:{categories:"Kategorie-Analyse",catHot:"Heiße Getränke",catIcedCoffee:"Eiskaffee",catIced:"Kalte Getränke",catDessert:"Desserts",catBakery:"Backwaren",catSide:"Beilagen",catOther:"Sonstige",sCatMargin:"Starke Marge {c} bei {v}%.",gCatLow:"Niedrige Kategoriemarge {c} ({v}%) — Rezepte, Abfall, Preise prüfen.",gCatShare:"{c} nur {v}% Umsatz — schwach entwickelt/präsentiert.",oCatMissing:"Keine {c}-Verkäufe — mögliche Zusatzverkauf-Chance.",a7cat:"{c} täglich pushen: Präsentation, Team-Empfehlung, ein Bundle.",a30cat:"{c}-Sortiment neu aufbauen: Heroes, schwache Margen, ein Saisonprodukt."},
+it:{categories:"Analisi per categoria",catHot:"Bevande calde",catIcedCoffee:"Caffè freddo",catIced:"Bevande fredde",catDessert:"Dolci",catBakery:"Panetteria",catSide:"Contorni",catOther:"Altro",sCatMargin:"Margine forte {c} al {v}%.",gCatLow:"Margine basso categoria {c} ({v}%) — ricette, spreco, prezzi.",gCatShare:"{c} solo {v}% ricavi — poco sviluppata/esposta.",oCatMissing:"Nessuna vendita {c} — possibile vendita aggiuntiva.",a7cat:"Spingi {c} ogni giorno: esposizione, suggerimento staff, un combo.",a30cat:"Ricostruisci gamma {c}: eroi, margini bassi, uno stagionale."},
+pt:{categories:"Análise por categoria",catHot:"Bebidas quentes",catIcedCoffee:"Café gelado",catIced:"Bebidas geladas",catDessert:"Sobremesas",catBakery:"Padaria",catSide:"Acompanhamentos",catOther:"Outros",sCatMargin:"Margem forte de {c} a {v}%.",gCatLow:"Margem baixa na categoria {c} ({v}%) — receitas, desperdício, preços.",gCatShare:"{c} apenas {v}% da receita — pouco desenvolvida/exposta.",oCatMissing:"Sem vendas de {c} — possível venda adicional.",a7cat:"Impulsione {c} diariamente: exposição, sugestão da equipe, um combo.",a30cat:"Reconstrua a gama {c}: heróis, margens baixas, um sazonal."},
+tr:{categories:"Kategori analizi",catHot:"Sıcak içecekler",catIcedCoffee:"Soğuk kahve",catIced:"Soğuk içecekler",catDessert:"Tatlılar",catBakery:"Fırın ürünleri",catSide:"Yan ürünler",catOther:"Diğer",sCatMargin:"{c} marjı güçlü: %{v}.",gCatLow:"{c} kategori marjı düşük (%{v}) — tarif, israf, fiyat kontrol edin.",gCatShare:"{c} gelirin yalnızca %{v} kadarı — zayıf gelişmiş/sergileniyor.",oCatMissing:"Bu dosyada {c} satışı yok — ek satış fırsatı olabilir.",a7cat:"{c} her gün öne çıkarın: sergileme, ekip önerisi, bir paket.",a30cat:"{c} çeşitlerini yenileyin: yıldızlar, düşük marjlar, bir mevsim ürünü."}};
+for(const l in EXTRA2)Object.assign(I18N[l],EXTRA2[l]);
+
 let lang=localStorage.getItem('analyzer-lang')||(navigator.language||'en').slice(0,2);if(!I18N[lang])lang='en';
 const t=(k,v={})=>{let x=(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;for(const[a,b]of Object.entries(v))x=x.replace('{'+a+'}',b);return x};
 function setLang(l){lang=I18N[l]?l:'en';localStorage.setItem('analyzer-lang',lang);document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t('title')+' | Ahmed Tawfik';document.querySelectorAll('[data-i18n]').forEach(e=>{if(e.id==='fname'&&e.dataset.custom)return;e.textContent=t(e.dataset.i18n)});$('lang').value=lang}
 const fmt=n=>'EGP '+Math.round(n).toLocaleString('en-US');
 let summary='';
+const CATKEY={hot:'catHot',icedCoffee:'catIcedCoffee',iced:'catIced',dessert:'catDessert',bakery:'catBakery',side:'catSide',other:'catOther'};
+const CATEN={hot:'Hot Drinks',icedCoffee:'Iced Coffee',iced:'Iced Drinks',dessert:'Desserts',bakery:'Bakery',side:'Side Items',other:'Other'};
+const KW={
+bakery:['croissant','muffin','danish','bagel','brioche','bread','bun','scone','pretzel','bakery','baked','كرواسون','مخبوزات','معجنات','باتيه','فطير','خبز','κρουασαν','αρτοσκευασματα','ψωμι','boulangerie','viennoiserie','panaderia','bolleria','pan','backwaren','geback','brotchen','panetteria','cornetto','padaria','pao','firin','acma','pogaca','simit'],
+dessert:['cheesecake','cake','brownie','tiramisu','cookie','donut','doughnut','pudding','tart','eclair','macaron','kunafa','knafeh','basbousa','baklava','ice cream','dessert','sweet','حلويات','تشيز كيك','كيك','براوني','كنافة','بسبوسة','بقلاوة','ايس كريم','حلو','γλυκα','τουρτα','παγωτο','gateau','dessert','pastel','postre','kuchen','nachtisch','torta','dolci','bolo','sobremesa','tatli','dondurma'],
+side:['fries','chips','wedges','nuggets','sandwich','salad','soup','toast','side','extras','add-on','addon','sauce','بطاطس','ساندويتش','سلطة','شوربة','توست','اضافات','صوص','πατατες','σαντουιτς','σαλατα','σουπα','frites','salade','soupe','patatas','ensalada','sopa','pommes','salat','suppe','patatine','insalata','zuppa','batata','salada','patates','salata','corba','tost'],
+coffee:['coffee','latte','cappuccino','espresso','mocha','americano','macchiato','flat white','cortado','قهوة','لاتيه','كابتشينو','اسبريسو','موكا','καφες','εσπρεσο','λατε','καπουτσινο','cafe','kaffee','caffe','kahve'],
+iced:['iced','ice','cold','eiskaffee','eistee','frappe','freddo','frappuccino','مثلج','بارد','ايس','κρυο','φρεντο','glace','froid','frio','helado','kalt','eis','freddo','gelado','frio','soguk','buzlu'],
+icedDrink:['iced tea','lemonade','juice','smoothie','milkshake','soda','cola','mojito','refresher','عصير','ليموناضة','سموذي','ميلك شيك','شاي مثلج','مشروبات مثلجة','مشروبات باردة','χυμος','λεμοναδα','jus','limonade','zumo','limonada','saft','limonade','succo','limonata','suco','limonada','meyve suyu','limonata','soguk icecek'],
+hot:['hot chocolate','cocoa','tea','matcha','sahlab','hot drink','مشروبات ساخنة','هوت شوكلت','شاي','سحلب','حمص الشام','ζεστα ροφηματα','τσαι','σοκολατα','boissons chaudes','the','chocolat chaud','bebidas calientes','te','chocolate caliente','heisse getranke','tee','heisse schokolade','bevande calde','te','cioccolata calda','bebidas quentes','cha','chocolate quente','sicak icecek','cay','sicak cikolata']};
+const hasKw=(x,list)=>list.some(k=>{const n=norm(k);if(/^[a-z ]+$/.test(n)&&n.length<=4)return new RegExp('(^|[^a-z])'+n.replace(/ /g,'\\s+')+'([^a-z]|$)').test(x);return x.includes(n)});
+function classifyText(raw){const x=' '+norm(raw).replace(/[-_]/g,' ')+' ';
+ if(hasKw(x,KW.bakery))return 'bakery';
+ if(hasKw(x,KW.dessert))return 'dessert';
+ if(hasKw(x,KW.side))return 'side';
+ const coffee=hasKw(x,KW.coffee),iced=hasKw(x,KW.iced);
+ if(coffee&&iced)return 'icedCoffee';
+ if(hasKw(x,KW.icedDrink))return 'iced';
+ if(iced&&!coffee)return 'iced';
+ if(coffee||hasKw(x,KW.hot))return 'hot';
+ return 'other'}
+const EXPLICIT=[['icedCoffee',['iced coffee','cold coffee','ايس كوفي','قهوة مثلجة','κρυος καφες','cafe glace','cafe frio','eiskaffee','caffe freddo','cafe gelado','soguk kahve']],
+['iced',['iced drinks','cold drinks','مشروبات مثلجة','مشروبات باردة','κρυα ροφηματα','boissons glacees','bebidas frias','kalte getranke','bevande fredde','bebidas geladas','soguk icecekler']],
+['hot',['hot drinks','مشروبات ساخنة','ζεστα ροφηματα','boissons chaudes','bebidas calientes','heisse getranke','bevande calde','bebidas quentes','sicak icecekler']],
+['dessert',['desserts','حلويات','γλυκα','postres','dolci','sobremesas','tatlilar']],
+['bakery',['bakery','مخبوزات','αρτοσκευασματα','boulangerie','panaderia','backwaren','panetteria','padaria','firin urunleri']],
+['side',['side items','sides','سايد ايتمز','συνοδευτικα','accompagnements','acompanamientos','beilagen','contorni','acompanhamentos','yan urunler']]];
+function classify(item,category){const byItem=classifyText(item);
+ const cx=norm(category||'');let explicit=null;
+ for(const[code,phrases]of EXPLICIT){if(phrases.some(ph=>cx.includes(norm(ph)))){explicit=code;break}}
+ if(['bakery','dessert','side'].includes(byItem))return byItem;
+ if(explicit&&byItem!=='other')return explicit;
+ if(byItem!=='other')return byItem;
+ if(explicit)return explicit;
+ return classifyText(category||'')}
+
 function analyze(rowsRaw){
  const warns=[];let missingCost=0,returns=0;
  const rows=rowsRaw.map(mapRow).filter(r=>{const it=String(r.item||'').trim();if(!it||/^(total|grand total|إجمالي|المجموع)$/i.test(it))return false;if(!hasNum(r.qty)||num(r.qty)===0){warns.push(it+': '+t('noqty'));return false}return true});
  if(!rows.length)throw new Error(t('norows'));
- let rev=0,cost=0,units=0,trans=0;const daily={},items={},chans={},outs={},orderIds=new Set();const grp=(o,k,q,p,c,tr)=>{if(!k)return;const g=o[k]||={name:k,qty:0,rev:0,cost:0,trans:0,ids:new Set()};g.qty+=q;g.rev+=q*p;g.cost+=q*c;g.trans+=tr;o[k]=g;return g};
+ let rev=0,cost=0,units=0,trans=0;const daily={},items={},chans={},outs={},catsGrp={},orderIds=new Set();const grp=(o,k,q,p,c,tr)=>{if(!k)return;const g=o[k]||={name:k,qty:0,rev:0,cost:0,trans:0,ids:new Set()};g.qty+=q;g.rev+=q*p;g.cost+=q*c;g.trans+=tr;o[k]=g;return g};
  rows.forEach(r=>{const q=num(r.qty),p=num(r.price),d=normDate(r.date);let c=num(r.cost);
   if(q<0)returns++; if(!hasNum(r.cost)){missingCost++;warns.push(r.item+': '+t('nocost'))}
   if(!hasNum(r.price))warns.push(r.item+': '+t('noprice'));
@@ -103,6 +152,7 @@ function analyze(rowsRaw){
   const tr=hasNum(r.transactions)?num(r.transactions):0;trans+=tr;
   const oid=r.orderid!==undefined?String(r.orderid).trim():'';
   if(oid)orderIds.add(oid);
+  grp(catsGrp,classify(r.item,r.category),q,p,c,tr);
   const cg=grp(chans,String(r.channel||'').trim(),q,p,c,tr); if(cg&&oid)cg.ids.add(oid);
   const og=grp(outs,String(r.branch||'').trim(),q,p,c,tr); if(og&&oid)og.ids.add(oid);
   const name=String(r.item).trim().replace(/\s+/g,' ');const it=items[name]||={item:name,cat:r.category||'',qty:0,rev:0,cost:0};it.qty+=q;it.rev+=q*p;it.cost+=q*c;items[name]=it});
@@ -118,6 +168,9 @@ function analyze(rowsRaw){
  const groupTable=(id,card,obj)=>{const list=Object.values(obj).sort((a,b)=>b.rev-a.rev);$(card).classList.toggle('hidden',!list.length);if(!list.length)return list;
   $(id).innerHTML=`<tr><th>${t('name')}</th><th>${t('rev')}</th><th>${t('share')}</th><th>${t('qty')}</th><th>${t('avgcheck')}</th><th>${t('margin')}</th></tr>`+list.map(g=>{const gt=g.ids.size||g.trans;return `<tr><td>${esc(g.name)}</td><td>${fmt(g.rev)}</td><td>${rev?(g.rev/rev*100).toFixed(1):0}%</td><td>${g.qty}</td><td>${gt?fmt(g.rev/gt):fmt(g.qty?g.rev/g.qty:0)}</td><td>${g.rev?((g.rev-g.cost)/g.rev*100).toFixed(1):0}%</td></tr>`}).join('');return list};
  const chanList=groupTable('channels','chancard',chans);const outList=groupTable('outlets','outcard',outs);
+ const catList=Object.values(catsGrp).sort((a,b)=>b.rev-a.rev);
+ $('catcard').classList.toggle('hidden',!catList.length);
+ $('categories').innerHTML=`<tr><th>${t('name')}</th><th>${t('rev')}</th><th>${t('share')}</th><th>${t('qty')}</th><th>${t('margin')}</th></tr>`+catList.map(g=>`<tr><td>${esc(t(CATKEY[g.name]||'catOther'))}</td><td>${fmt(g.rev)}</td><td>${rev?(g.rev/rev*100).toFixed(1):0}%</td><td>${g.qty}</td><td>${g.rev?((g.rev-g.cost)/g.rev*100).toFixed(1):0}%</td></tr>`).join('');
  const top=itemList[0],lowMargin=[...itemList].sort((a,b)=>((a.rev-a.cost)/a.rev)-((b.rev-b.cost)/b.rev))[0];
  const bestDay=[...dayList].sort((a,b)=>b[1]-a[1])[0];
  const recs=[t('top',{i:top.item,v:fmt(top.rev)}),t('low',{i:lowMargin.item,v:((lowMargin.rev-lowMargin.cost)/lowMargin.rev*100).toFixed(1)}),t('best',{d:bestDay[0],v:fmt(bestDay[1])}),margin<60?t('lowm'):t('healthym')];
@@ -125,8 +178,10 @@ function analyze(rowsRaw){
  $('warns').innerHTML=warns.map(w=>`<li>${esc(w)}</li>`).join('');$('warncard').classList.toggle('hidden',!warns.length);
  $('recs').innerHTML=recs.map(r=>`<li>${esc(r)}</li>`).join('');
 
- const cats={};itemList.forEach(i=>{const c=String(i.cat||'—');cats[c]=(cats[c]||0)+i.rev});
- const topCat=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+ const topCatG=catList[0];const topCatName=topCatG?t(CATKEY[topCatG.name]||'catOther'):'';
+ const catMargin=g=>g.rev?(g.rev-g.cost)/g.rev*100:0;
+ const lowCat=[...catList].filter(g=>g.rev>0).sort((a,b)=>catMargin(a)-catMargin(b))[0];
+ const weakCat=[...catList].filter(g=>g.name!=='other').sort((a,b)=>a.rev-b.rev)[0];
  const weak=[...itemList].sort((a,b)=>a.qty-b.qty)[0];
  const vals=dayList.map(x=>x[1]);const half=Math.max(1,Math.floor(vals.length/2));
  const firstAvg=vals.slice(0,half).reduce((a,b)=>a+b,0)/half,lastAvg=vals.slice(-half).reduce((a,b)=>a+b,0)/half;
@@ -136,7 +191,8 @@ function analyze(rowsRaw){
  const strengths=[],gaps=[],opps=[];
  if(margin>=60)strengths.push(t('sMargin',{v:margin.toFixed(1)}));else gaps.push(t('gMargin',{v:margin.toFixed(1)}));
  strengths.push(t('sTop',{i:top.item,v:topShare.toFixed(1)}));
- if(topCat&&topCat[0]!=='—')strengths.push(t('sCat',{c:topCat[0],v:(topCat[1]/rev*100).toFixed(1)}));
+ if(topCatG)strengths.push(t('sCat',{c:topCatName,v:(topCatG.rev/rev*100).toFixed(1)}));
+ if(topCatG&&catMargin(topCatG)>=65)strengths.push(t('sCatMargin',{c:topCatName,v:catMargin(topCatG).toFixed(1)}));
  if(vals.length>=4&&trend>=5)strengths.push(t('sTrend',{v:trend.toFixed(1)}));
  if(vals.length>=4&&trend<=-5)gaps.push(t('gTrend',{v:Math.abs(trend).toFixed(1)}));
  if(vol<25)strengths.push(t('sStable',{v:vol.toFixed(1)}));else gaps.push(t('gVol',{v:vol.toFixed(1)}));
@@ -146,20 +202,23 @@ function analyze(rowsRaw){
  if(returns)gaps.push(t('gRet',{v:returns}));
  if(missingCost)gaps.push(t('gCost',{v:missingCost}));
  if(!gaps.length)gaps.push(t('gNone'));
+ if(lowCat&&catMargin(lowCat)<50)gaps.push(t('gCatLow',{c:t(CATKEY[lowCat.name]||'catOther'),v:catMargin(lowCat).toFixed(1)}));
+ if(weakCat&&catList.length>2&&rev&&weakCat.rev/rev*100<5)gaps.push(t('gCatShare',{c:t(CATKEY[weakCat.name]||'catOther'),v:(weakCat.rev/rev*100).toFixed(1)}));
  if(chanList.length){strengths.push(t('sChan',{c:chanList[0].name,v:(chanList[0].rev/rev*100).toFixed(1)}));const lc=[...chanList].sort((a,b)=>((a.rev-a.cost)/a.rev)-((b.rev-b.cost)/b.rev))[0];if(lc.rev&&(lc.rev-lc.cost)/lc.rev*100<50)gaps.push(t('gChan',{c:lc.name,v:((lc.rev-lc.cost)/lc.rev*100).toFixed(1)}));opps.push(t('oChan'))}
  opps.push(t('oBundle',{i:top.item}));
- if(topCat&&topCat[0]!=='—')opps.push(t('oCat',{c:topCat[0]}));
+ if(topCatG)opps.push(t('oCat',{c:topCatName}));
+ ['side','iced'].forEach(code=>{if(!catsGrp[code])opps.push(t('oCatMissing',{c:t(CATKEY[code])}))});
  if(weak&&weak.item!==top.item)opps.push(t('oWeak',{i:weak.item}));
  opps.push(t('oDay',{d:bestDay[0]}),t('oPrice',{i:top.item}));
- const plan7=[t('a7a'),t('a7b',{i:top.item}),t('a7c',{i:lowMargin.item}),t('a7d'),t('a7e')];
- const plan30=[t('a30a'),t('a30b'),t('a30c'),t('a30d'),t('a30e')];
+ const plan7=[t('a7a'),t('a7b',{i:top.item}),t('a7c',{i:lowMargin.item}),t('a7d'),t('a7e'),t('a7cat',{c:t(CATKEY[(weakCat||topCatG||{}).name]||'catOther')})];
+ const plan30=[t('a30a'),t('a30b'),t('a30c'),t('a30d'),t('a30e'),t('a30cat',{c:t(CATKEY[(lowCat||topCatG||{}).name]||'catOther')})];
  const fill=(id,arr)=>$(id).innerHTML=arr.map(x=>`<li>${esc(x)}</li>`).join('');
  fill('strengths',strengths);fill('gaps',gaps);fill('opps',opps);fill('plan7',plan7);fill('plan30',plan30);
- summary=`Hello Ahmed, please review my café numbers.\nCafé: (write your café name and city)\nPeriod: ${dayList[0][0]} to ${dayList[dayList.length-1][0]} (${dayList.length} day(s))\nRevenue: ${fmt(rev)}\nProduct cost: ${fmt(cost)}\nGross profit: ${fmt(gross)}\nMargin: ${margin.toFixed(1)}%\n${txCount?'Transactions: '+txCount+'\nAverage check: '+fmt(avgCheck):'Units: '+units+'\nAvg revenue/unit: '+fmt(avgCheck)}\n${chanList.length?'Channels:\n'+chanList.map(g=>'- '+g.name+': '+fmt(g.rev)+' ('+(g.rev/rev*100).toFixed(1)+'%), margin '+(g.rev?((g.rev-g.cost)/g.rev*100).toFixed(1):0)+'%').join('\n')+'\n':''}${outList.length?'Branches/POS terminals:\n'+outList.map(g=>'- '+g.name+': '+fmt(g.rev)+' ('+(g.rev/rev*100).toFixed(1)+'%), margin '+(g.rev?((g.rev-g.cost)/g.rev*100).toFixed(1):0)+'%').join('\n')+'\n':''}Top items:\n${itemList.slice(0,5).map(i=>'- '+i.item+': '+i.qty+' x, '+fmt(i.rev)+', margin '+(i.rev?((i.rev-i.cost)/i.rev*100).toFixed(1):0)+'%').join('\n')}\nDaily sales:\n${dayList.map(([d,v])=>'- '+d+': '+fmt(v)).join('\n')}\nCheck / warnings:\n${warns.length?warns.map(w=>'- '+w).join('\n'):'- none'}\nRecommendations to review:\n${recs.map(r=>'- '+r).join('\n')}\nWhat is working:\n${strengths.map(r=>'- '+r).join('\n')}\nGaps:\n${gaps.map(r=>'- '+r).join('\n')}\nOpportunities:\n${opps.map(r=>'- '+r).join('\n')}\nAction plan 7 days:\n${plan7.map((r,i)=>(i+1)+'. '+r).join('\n')}\nAction plan 30 days:\n${plan30.map((r,i)=>(i+1)+'. '+r).join('\n')}`;
+ summary=`Hello Ahmed, please review my café numbers.\nCafé: (write your café name and city)\nPeriod: ${dayList[0][0]} to ${dayList[dayList.length-1][0]} (${dayList.length} day(s))\nRevenue: ${fmt(rev)}\nProduct cost: ${fmt(cost)}\nGross profit: ${fmt(gross)}\nMargin: ${margin.toFixed(1)}%\n${txCount?'Transactions: '+txCount+'\nAverage check: '+fmt(avgCheck):'Units: '+units+'\nAvg revenue/unit: '+fmt(avgCheck)}\n${catList.length?'Categories:\n'+catList.map(g=>'- '+(CATEN[g.name]||'Other')+': '+fmt(g.rev)+' ('+(g.rev/rev*100).toFixed(1)+'%), qty '+g.qty+', margin '+(g.rev?((g.rev-g.cost)/g.rev*100).toFixed(1):0)+'%').join('\n')+'\n':''}${chanList.length?'Channels:\n'+chanList.map(g=>'- '+g.name+': '+fmt(g.rev)+' ('+(g.rev/rev*100).toFixed(1)+'%), margin '+(g.rev?((g.rev-g.cost)/g.rev*100).toFixed(1):0)+'%').join('\n')+'\n':''}${outList.length?'Branches/POS terminals:\n'+outList.map(g=>'- '+g.name+': '+fmt(g.rev)+' ('+(g.rev/rev*100).toFixed(1)+'%), margin '+(g.rev?((g.rev-g.cost)/g.rev*100).toFixed(1):0)+'%').join('\n')+'\n':''}Top items:\n${itemList.slice(0,5).map(i=>'- '+i.item+': '+i.qty+' x, '+fmt(i.rev)+', margin '+(i.rev?((i.rev-i.cost)/i.rev*100).toFixed(1):0)+'%').join('\n')}\nDaily sales:\n${dayList.map(([d,v])=>'- '+d+': '+fmt(v)).join('\n')}\nCheck / warnings:\n${warns.length?warns.map(w=>'- '+w).join('\n'):'- none'}\nRecommendations to review:\n${recs.map(r=>'- '+r).join('\n')}\nWhat is working:\n${strengths.map(r=>'- '+r).join('\n')}\nGaps:\n${gaps.map(r=>'- '+r).join('\n')}\nOpportunities:\n${opps.map(r=>'- '+r).join('\n')}\nAction plan 7 days:\n${plan7.map((r,i)=>(i+1)+'. '+r).join('\n')}\nAction plan 30 days:\n${plan30.map((r,i)=>(i+1)+'. '+r).join('\n')}`;
  $('wa').href='https://wa.me/201220555994?text='+encodeURIComponent(summary);
  $('mail').href='mailto:ahmed.ms.tawfik@gmail.com?subject='+encodeURIComponent('Café numbers for review')+'&body='+encodeURIComponent(summary);
  $('results').classList.remove('hidden');$('err').textContent='';
- return{rev,cost,gross,margin,avgCheck,txCount,units,chanList,outList};
+ return{rev,cost,gross,margin,avgCheck,txCount,units,chanList,outList,catList};
 }
 function parseCSV(text){text=text.replace(/^\uFEFF/,'');const first=text.split(/\r?\n/)[0];const delim=[';', '\t', ','].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
  const rows=[];let row=[],cur='',q=false;for(let i=0;i<text.length;i++){const ch=text[i];
